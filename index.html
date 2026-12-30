@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Torii Synth Studio</title>
+<meta name="description" content="Gire o rolo de fita e descubra um dos 69 sintetizadores, baterias eletrônicas e ecos do acervo do Torii Synth Studio, em São Paulo.">
+<meta name="theme-color" content="#121011">
+<link rel="canonical" href="https://habacuquelima.github.io/torii-synth-studio/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Torii Synth Studio">
+<meta property="og:description" content="Gire o rolo de fita e descubra um dos 69 sintetizadores, baterias eletrônicas e ecos do acervo do Torii Synth Studio, em São Paulo.">
+<meta property="og:url" content="https://habacuquelima.github.io/torii-synth-studio/">
+<meta property="og:image" content="https://habacuquelima.github.io/torii-synth-studio/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@800;900&display=swap">
+<style>
+:root{--w:#121011;--k:#eae0d4;--r:#9b0f1f;--viva:#bf1a26;--g:#1f1617;--lin:#2e2223;--px:'IBM Plex Mono',ui-monospace,monospace;--t:'Montserrat',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:var(--w);color:var(--k);font:500 16px/1.45 var(--px);overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--k);outline-offset:-3px}
+canvas{image-rendering:pixelated;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#po{position:fixed;inset:0;z-index:5;pointer-events:none}
+</style></head><body>
+
+<style>
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;min-height:60px}
+header{border:0}
+#lista{display:none}@media(min-width:700px){header{min-height:84px!important}#lista{display:block;margin:0 auto 0 32px;font-size:13px;line-height:1.2;text-transform:uppercase;letter-spacing:.08em}h1 svg{width:56px!important}h1 b{font-size:28px!important}}
+h1{margin:0;display:flex;gap:11px;align-items:center;font:500 13px/1.1 var(--px);text-transform:uppercase;letter-spacing:.04em}
+h1 svg{width:42px;display:block}h1 b{display:block;font:900 22px/1 var(--t);letter-spacing:.01em}
+#som{min-height:44px;font-weight:500;font-size:14px;text-transform:uppercase;letter-spacing:.04em;display:flex;gap:8px;align-items:center}
+#som i{width:26px;height:14px;border:2px solid;display:block;position:relative}
+#som i::after{content:"";position:absolute;inset:1px auto 1px 1px;width:9px;background:currentColor}
+#som[aria-pressed=true] i{background:var(--viva)}#som[aria-pressed=true] i::after{left:12px}
+</style>
+<header><h1><svg viewBox="120 92 622 506" aria-hidden="true"><path fill="#bf1a26" d="M128 98Q430 152 735 98L711 166H154ZM190 188H668V218H190ZM190 270H668V308H190ZM243 188H298L262 592H193ZM558 188H611L662 592H597ZM400 328H425L410 592H298ZM434 328H456L552 592H445Z"/></svg><span><b>TORII</b> Synth Studio</span></h1><p id="lista">Sintetizadores<br>Gravações<br>Experimentos<br>São Paulo</p>
+<button id="som" aria-pressed="true">Som<i></i></button></header>
+
+<style>
+main{display:grid;grid-template:repeat(15,minmax(0,1fr))/repeat(6,minmax(0,1fr));gap:3px;padding:3px;background:var(--w)}
+.c{background:var(--w);border:1px solid #4d4342;display:grid;place-items:center;position:relative;transition:background .5s;overflow:hidden;padding:2px}
+.c canvas{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;padding:3px}
+.c.on{background:var(--viva);border-color:var(--viva);transition:none}
+.c .cor{opacity:0;transition:opacity .5s}.c.on .cor{opacity:1;transition:none}.c.on .pb{opacity:0}
+
+@media(min-aspect-ratio:1/1){main{grid-template:repeat(9,minmax(0,1fr))/repeat(10,minmax(0,1fr));gap:5px;padding:5px}.c canvas{padding:5px}#meio{grid-area:3/4/8/8!important}}
+@media(hover:hover){.c:hover .cor{opacity:1}.c:hover .pb{opacity:0}.c:hover{background:var(--g)}.c.on:hover{background:var(--viva)}}
+.c.nao canvas{animation:nao .3s steps(4)}
+@keyframes nao{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+#meio{grid-area:6/2/11/6;background:var(--w);container-type:size;display:grid;place-items:center;overflow:hidden}
+#meio{position:relative}
+#rot{position:absolute;right:4cqw;bottom:4cqh;margin:0;z-index:1;text-align:right;font-size:13px;line-height:1.25;text-transform:uppercase;letter-spacing:.05em;pointer-events:none}
+@media(max-aspect-ratio:1/1){#rot span{display:none}}
+#escala text{font:600 10px var(--px);fill:#eae0d4;text-anchor:middle;dominant-baseline:central}
+#olho{transform:scaleY(0);transition:transform .12s steps(3)}#knob.gira #olho{transform:none}
+#knob{grid-area:1/1;width:min(98cqw,98cqh);aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;outline-offset:0}
+#knob:active{cursor:grabbing}#knob svg{width:100%;height:100%;display:block;overflow:visible}
+</style>
+<main id="roda"><div id="meio"><p id="rot">Acaso<span><br>São Paulo</span></p><button id="knob" aria-label="Girar a roleta">
+<svg viewBox="-104 -104 208 208" aria-hidden="true">
+<g id="disco"></g>
+<path d="M-85 0V400M-81 0V400" stroke="#eae0d4" stroke-width="1.2"/><path d="M-83 0V400" stroke="#2a1d18" stroke-width="3"/>
+<circle r="88" cx="5" cy="7" fill="#0b0909"/>
+<g id="saia"></g><g id="metal"></g>
+<g id="olho"><circle r="21" fill="#eae0d4"/><path d="M-21 0Q0-23 21 0Q0 23-21 0Z" fill="#121011"/><path d="M-17 0Q0-17 17 0Q0 17-17 0Z" fill="#eae0d4"/><g id="pup"><circle r="8" fill="#bf1a26"/><path d="M-1.700-7h3.400v14h-3.400z" fill="#121011"/></g></g></svg></button></div></main>
+
+<style>
+footer{min-height:58px}
+#fala::before{content:"";display:block;width:22px;height:2px;background:var(--k);margin-bottom:7px}#fala{margin:0;text-transform:uppercase;letter-spacing:.04em;font-weight:500;font-size:15px;line-height:1.25}
+#fala.nome{font:900 24px/1.1 var(--t);text-transform:uppercase}
+#conta{font:500 15px var(--px);white-space:nowrap}
+</style>
+<footer><p id="fala">Gire o rolo</p><span id="conta">0/70</span></footer>
+
+<style>
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--w);color:var(--k);overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:abre .28s steps(6)}
+@keyframes abre{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
+#ficha{min-height:100%;display:grid;grid-template-rows:auto 1fr}
+#tela{position:relative;container-type:size;touch-action:none;cursor:crosshair;height:38vh;min-height:236px;overflow:hidden}
+#sol{position:absolute;height:96%;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%)}
+#mov{position:absolute;left:50%;top:50%;width:68%;max-width:44vh;transform:translate(-50%,-50%)}#arte{width:100%}
+#x{position:absolute;right:0;top:0;z-index:3;width:52px;height:52px;font:500 30px var(--px)}
+#num{position:absolute;right:16px;bottom:8px;margin:0;font-size:13px;letter-spacing:.05em;text-transform:uppercase;pointer-events:none}
+#info{padding:10px 16px 18px;display:flex;flex-direction:column;gap:13px}
+h2{margin:0;text-wrap:balance;font:900 clamp(26px,4vw,52px)/1 var(--t);text-transform:uppercase;letter-spacing:-.01em}
+#info p{margin:0;max-width:56ch}#lin{font-size:16px;line-height:1.35}
+#quadros{display:grid;grid-template-columns:2fr 1.1fr 1fr;gap:6px;height:74px}
+#quadros>*{border:1.5px solid var(--k);width:100%;height:100%;overflow:hidden;display:block}
+#det{object-fit:cover}#alvo{fill:none;stroke:var(--k);stroke-width:.7}#dedo{fill:var(--viva);stroke:none}
+dl{margin:0;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:3px 18px;font-size:15px}
+dl div{display:flex;gap:9px}dt,.par b{font-weight:500;font-size:13px;line-height:22px;text-transform:uppercase;letter-spacing:.05em;color:#b3a69c}dd{margin:0;font-weight:600;text-transform:uppercase}
+.par{display:grid;gap:8px;font-size:15px;line-height:1.4}.par b{display:block}
+#acoes{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
+#acoes>*{flex:1 1 150px;min-height:54px;display:grid;place-items:center;font:800 15px/1.1 var(--t);text-transform:uppercase;text-align:center;text-decoration:none;border:1.5px solid var(--k)}
+#gravar{color:var(--k);background:var(--r);border-color:var(--r)!important}
+#acoes>*:active{transform:translateY(3px)}
+#aviso{font-size:13px;color:#b3a69c}
+@media(min-width:680px){#ficha{grid-template:1fr/1.15fr 1fr}#tela{height:100vh;position:sticky;top:0}#sol{height:auto;width:78%}#mov{width:70%;max-width:none}#num{bottom:24px;right:auto;left:28px}#info{padding:64px 36px 32px 20px;gap:20px;justify-content:center}#acoes{margin-top:4px}#quadros{height:112px}#x{position:fixed}}
+</style>
+<div id="po"></div>
+<dialog id="carta" aria-labelledby="nome"><div id="ficha">
+<div id="tela"><button id="x" aria-label="Fechar">×</button><svg id="sol" viewBox="-100 -100 200 200" aria-hidden="true"></svg><div id="mov"><canvas id="arte" width="50" height="38"></canvas></div><p id="num"></p></div>
+<div id="info"><h2 id="nome"></h2><p id="lin"></p>
+<div id="quadros" aria-hidden="true"><canvas id="onda"></canvas><canvas id="det" width="20" height="14"></canvas><svg id="alvo" viewBox="-50 -50 100 100" preserveAspectRatio="xMidYMid slice"><path d="M-90 0H90M0-90V90M-60-60L60 60M60-60L-60 60"/><circle r="12"/><circle r="24"/><circle r="38"/><circle id="dedo" r="6"/></svg></div>
+<dl id="dados"></dl>
+<div class="par"><p><b>Som</b><span id="sons"></span></p><p><b>Quem usou</b><span id="quem"></span></p></div>
+<div id="acoes"><a id="gravar" href="https://www.instagram.com/toriisynthstudio/" target="_blank" rel="noopener">Gravar com ele</a><button id="denovo">Girar de novo</button></div>
+<p id="aviso" aria-live="polite">Passe o dedo na máquina para tocar. Sons provisórios.</p></div>
+</div></dialog>
+
+<script>{
+const $=i=>document.getElementById(i);
+const COR={K:'#151011',W:'#e6dcd0',G:'#a59a90',L:'#cfc4b8',D:'#4a3f40',R:'#a8161e',Y:'#c08a2b',B:'#2f4587',S:'#4a8fb3',V:'#74265f',O:'#c2521f',H:'#a06c2e',T:'#1d4a42',Z:'#2b3040',E:'#2f8f5f',A:'#2c67a8',P:'#a8606e',M:'#6e3420',N:'#45200f'};
+const PB={K:'#151011',W:'#e6dcd0',G:'#a59a90',L:'#cfc4b8',D:'#4a3f40',R:'#a8161e',Y:'#cfc4b8',B:'#5a5150',S:'#8d837a',V:'#4a4142',A:'#7d736b',P:'#8d837a',M:'#5f5450',N:'#3a3131',O:'#b5a99d',E:'#8d837a',H:'#9c9187',T:'#3f3a38',Z:'#332d2e'};let C=COR;
+// Pixel art: f = retângulo; as funções abaixo desenham as peças que se repetem
+const mk=x=>{
+ const f=(c,a,b,w,h)=>{x.fillStyle=C[c];x.fillRect(a,b,w,h)};
+ const keys=(a,b,w,h)=>{f('K',a-1,b-1,w+2,h+2);f('W',a,b,w,h);for(let i=2;i<w;i+=3)f('G',a+i,b,1,h);for(let i=2,n=0;i<w-1;i+=3,n++)if(n%7!=2&&n%7!=6)f('K',a+i-(i>2?0:0),b,2,Math.ceil(h*.55));f('G',a,b+h-1,w,1)};
+ const rep=(c,a,b,nx,ny,dx,dy,w=2,h=2)=>{for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)f(c,a+i*dx,b+j*dy,w,h)};
+ const knobs=(c,a,b,nx,ny,dx=4,dy=4)=>{rep(c,a,b,nx,ny,dx,dy);rep('W',a+1,b,nx,ny,dx,dy,1,1)};
+ const fad=(a,b,n,h,c='W',dx=3)=>{for(let i=0;i<n;i++){f('D',a+i*dx,b,1,h);f(c,a+i*dx-(dx>2?1:0),b+(i*5+2)%(h-1),dx>2?2:1,2)}};
+ const box=(c,a,b,w,h,s='D')=>{f('K',a-1,b-1,w+2,h+2);f(c,a,b,w,h);f(s,a,b+h-1,w,1)};
+ const feet=(a,b,w)=>{f('K',a,b,4,2);f('K',a+w-4,b,4,2)};
+ return{f,keys,rep,knobs,fad,box,feet}};
+const A={
+ mini:o=>{o.box('M',5,5,38,14,'N');o.box('K',7,7,34,10);o.knobs('G',9,8,8,2,4,5);o.rep('R',11,14,3,1,8,1,2,1);o.box('M',3,21,42,10,'N');o.keys(9,23,33,7);o.f('K',5,23,1,6);o.f('K',7,23,1,6);o.feet(5,32,38)},
+ arp:o=>{o.box('D',4,2,40,21,'K');o.box('G',6,4,36,17);o.fad(8,6,11,7,'K');o.rep('K',8,15,11,2,3,3,1,1);o.f('R',11,14,1,5);o.f('R',11,18,8,1);o.f('Y',23,13,1,6);o.f('Y',23,18,10,1);o.f('B',32,15,1,4);o.box('D',4,25,40,8,'K');o.keys(6,26,36,6)},
+ aks:o=>{o.box('K',5,2,38,15);o.box('L',7,4,34,12,'G');o.knobs('R',9,5,3,3,3,4);o.knobs('B',18,5,2,3,3,4);o.f('K',26,5,13,9);o.rep('D',27,6,6,4,2,2,1,1);o.f('Y',29,6,1,1);o.f('R',33,10,1,1);o.f('W',37,8,1,1);o.box('K',5,19,38,14);o.f('B',7,21,34,10);o.rep('W',9,22,10,1,3,1,2,6);o.f('Y',9,29,29,1);o.f('G',22,17,4,2)},
+ od:o=>{o.box('W',4,7,40,14,'G');o.fad(6,9,13,8,'K');o.f('R',6,18,8,1);o.f('B',18,18,8,1);o.f('Y',30,18,9,1);o.box('K',4,22,40,9);o.keys(8,23,35,7);o.feet(6,32,36)},
+ cs:o=>{o.box('M',2,6,44,17,'N');o.box('K',4,8,40,8);o.fad(6,9,5,6,'W');o.fad(21,9,5,6,'Y');o.rep('P',36,9,3,2,3,3,2,2);o.rep('G',5,17,6,1,3,1,2,1);o.rep('R',24,17,4,1,3,1,2,1);o.keys(4,19,39,7);o.f('K',6,28,2,7);o.f('K',40,28,2,7);o.f('K',6,31,36,1)},
+ ms:o=>{o.box('K',5,2,38,20);o.f('D',6,3,36,1);o.knobs('G',7,5,6,3,3,5);o.f('D',27,4,14,16);o.rep('W',28,6,4,4,3,3,1,1);o.f('R',28,6,1,7);o.f('R',28,12,7,1);o.f('Y',37,9,1,8);o.f('Y',31,16,7,1);o.box('K',5,24,38,9);o.keys(12,25,30,7);o.knobs('G',7,27,1,1)},
+ jp:o=>{o.box('D',1,8,46,23,'K');o.fad(4,10,14,6,'W');['R','R','Y','Y','P','P','B','B','G','G','W','W','R'].forEach((c,i)=>o.f(c,4+i*3,18,2,2));o.keys(7,22,38,8);o.f('G',3,23,2,6);o.feet(4,32,40)},
+ tb:o=>{o.box('G',4,11,40,18,'D');o.f('W',4,11,40,1);o.knobs('K',14,13,7,1,4);o.knobs('D',6,13,2,1,4);o.f('K',6,18,36,1);o.rep('K',10,20,8,1,3,1,2,5);o.rep('W',12,20,7,1,3,1,1,3);o.rep('R',10,26,8,1,3,1,1,1);o.f('D',6,20,3,3);o.f('R',6,25,3,2);o.rep('D',36,20,2,3,3,3,2,2)},
+ sh:o=>{o.box('R',7,6,37,25,'K');o.fad(10,9,11,9,'W');o.f('W',9,7,33,1);o.keys(13,21,30,9);o.f('K',9,22,2,6);o.box('R',1,21,6,4,'K');o.rep('Y',2,22,2,1,2,1,1,1)},
+ ju:o=>{o.box('K',2,9,44,22);o.f('M',2,9,2,22);o.f('M',44,9,2,22);o.f('R',6,10,14,1);o.f('B',21,10,22,1);o.fad(7,12,12,6,'W');o.rep('Y',7,19,4,1,3,1,2,1);o.rep('W',20,19,4,1,3,1,2,1);o.rep('R',33,19,3,1,3,1,2,1);o.keys(9,22,34,8);o.f('G',6,23,1,6);o.feet(5,32,38)}};
+// Presets de som (rascunho): [onda, osciladores, nota base, filtro, ressonância, frase]
+const V={lead:['sawtooth',2,55,1200,6,'lead'],pad:['sawtooth',2,98,1100,3,'pad'],arp:['sawtooth',2,130,2200,2,'arp'],acid:['sawtooth',1,65,800,17,'acid'],bass:['square',2,65,1300,8,'acid'],fx:['triangle',2,98,2400,13,'fx'],org:['square',2,130,1500,1,'pad'],ep:['triangle',2,110,2600,1,'arp'],fm:['sine',3,130,5000,1,'arp'],str:['sawtooth',3,196,2600,1,'pad'],drum:['triangle',1,55,1800,4,'drum'],eco:['square',1,220,1500,5,'eco']};
+/* Desenho por peças. kb(corpo, lateral, "linhas", teclado?, largura)
+   linhas: k=knobs f=faders b=botões p=pads s=faixa d=visor j=cabos r=fita g=grade; depois da letra, as cores */
+const kb=(corpo,lado,linhas,tec=1,w=42)=>o=>{const H={k:4,f:7,b:3,p:5,s:2,d:5,j:7,r:9,g:4},L=linhas?linhas.split(' '):[],h=L.reduce((a,l)=>a+H[l[0]],3)+(tec?9:0),x=24-w/2,y=Math.round((34-h)/2),claro='WGLYP'.includes(corpo),ink=claro?'K':'W';
+ o.box(corpo,x,y,w,h,claro?'G':'K');if(corpo=='K')o.f('D',x,y,w,1);if(lado){o.f(lado,x,y,2,h);o.f(lado,x+w-2,y,2,h)}
+ let q=y+2;const a=x+4,W=w-8;L.forEach((l,n)=>{const t=l[0],c=l.slice(1)||ink,C=i=>c[i%c.length];
+  if(t=='k')for(let i=0;i*4<W-1;i++)o.knobs(C(i),a+i*4,q,1,1);
+  if(t=='f')for(let i=0;i*3<W-1;i++){o.f(corpo=='D'?'K':'D',a+i*3,q,1,6);o.f(C(i),a+i*3-1,q+((i*5+n*2+1)%5),3-1,2)}
+  if(t=='b')for(let i=0;i*3<W-1;i++)o.f(C(i),a+i*3,q,2,2);
+  if(t=='p')for(let i=0;i*4<W-2;i++)o.f(C(i),a+i*4,q,3,4);
+  if(t=='s')o.f(c,a,q,W,1);
+  if(t=='d'){o.f('K',a,q,13,4);o.f(c,a+1,q+1,9,2);o.f('K',a+3,q+1,1,2);o.f('K',a+7,q+1,1,2);o.rep(ink,a+16,q,Math.floor((W-15)/3),2,3,2,2,1)}
+  if(t=='j'){o.rep(ink,a,q,Math.floor(W/3),3,3,2,1,1);[...c].forEach((k,i)=>{const z=a+i*7;o.f(k,z,q,1,6);o.f(k,z,q+5,6,1);o.f(k,z+6,q+1,1,5)})}
+  if(t=='r'){for(const z of[a+1,a+W-9]){o.f('K',z,q,8,8);o.f('G',z+1,q+1,6,6);o.f('K',z+3,q+3,2,2)}o.f('N',a+9,q+7,W-18,1);o.f(c,a+W/2-3,q+1,6,4)}
+  if(t=='g')o.rep(c,a,q,Math.floor(W/2),2,2,2,1,1);
+  q+=H[t]});
+ if(tec)o.keys(a+(tec==2?6:1),y+h-8,W-(tec==2?7:1),7);if(tec==2)o.f(ink,a,y+h-7,2,5);
+ if(tec&&w>38)o.feet(x+3,y+h+1,w-6)};
+const U=undefined,FRASES=false; // FRASES=true volta a mostrar a frase de cada máquina
+// nome curto, nome, ano, origem, vozes, tipo, frase, sons, quem usou, som, desenho
+const S=[
+['TR-606','Roland TR-606',1981,'Japão','7','Ritmo','Pequena, prateada, sem piedade.','Chimbal metálico, bumbo curto.','Big Black','drum',kb('G','','kK dR s bKKKR',0,40)],
+['TB-303','Roland TB-303',1981,'Japão','1','Analógico','Falhou como baixista. Inventou o acid.','Linhas de baixo acid, filtro ressonante.','Charanjit Singh, Phuture, Hardfloor','acid',A.tb],
+['Mother-32 ×3','Moog Mother-32 (três)',2015,'EUA','1 cada','Semimodular','Três mães. Nenhuma manda você dormir.','Baixos, sequências, drones.',U,'bass',kb('K','M','jRYB s jYBR s jBRY',0,36)],
+['CR-78','Roland CR-78',1978,'Japão','14','Ritmo','Parece móvel da avó. Bate como quem sabe.','Ritmos secos, bossa, pop.','Blondie, Phil Collins','drum',o=>{const q=(c,x,y,w,h)=>{o.f(c,x,y,w,1);o.f(c,x,y+h-1,w,1);o.f(c,x,y,1,h);o.f(c,x+w-1,y,1,h)};o.box('M',3,2,42,31,'N');o.f('K',5,4,38,27);const kn=(x,y,r=3)=>{o.f('G',x,y,r,r);o.f('K',x+1,y+1,r-2,r-2);o.f('O',x+1,y,1,1)};
+ kn(7,7,4);kn(7,15,4);o.f('D',9,20,1,5);o.f('W',8,22,3,1);o.f('W',7,26,4,3);for(let i=0;i<4;i++){o.f('D',15+i*3,6,1,6);o.f('W',14+i*3,7+(i*3+1)%4,2,2)}
+ o.f('W',34,5,3,2);o.f('O',28,8,11,1);o.f('O',32,10,7,1);q('W',13,13,13,8);kn(15,15,4);o.f('R',21,15,1,1);o.f('R',23,15,1,1);o.f('W',22,17,2,2);
+ kn(28,12);kn(33,12,5);o.rep('W',28,18,4,1,3,1,2,2);o.f('W',40,17,3,3);o.f('D',40,11,1,4);o.f('D',42,11,1,4);
+ o.rep('Y',14,23,4,1,3,1,2,2);o.rep('B',27,23,3,1,3,1,2,2);o.rep('Y',36,23,2,1,2,1,1,2);o.f('R',40,23,2,2);
+ [...'GWWWWEEEE'].forEach((c,i)=>o.f(c,13+i*3,27,2,2));o.f('R',40,27,2,2)}],
+['CR-8000','Roland CR-8000',1981,'Japão',U,'Ritmo','Prima esquecida da 808. Guarda mágoa.','Palmas, pratos, viradas prontas.',U,'drum',kb('D','','kW bRY pRYBW',0,42)],
+['Mopho','Dave Smith Instruments Mopho',2008,'EUA','1','Analógico','Amarelo assim por aviso.','Graves com sub, timbres agressivos.',U,'bass',kb('Y','','dR kK bK',0,30)],
+['TR-909','Roland TR-909',1983,'Japão','11','Híbrido','Você já dançou com ela. Ela não lembra de você.','Bumbo firme, chimbal aberto, techno.','Jeff Mills, Daft Punk','drum',kb('L','','kKKR kK s pWWWR',0,44)],
+['TR-808','Roland TR-808',1980,'Japão','16','Ritmo','Saiu de linha cedo. Depois tomou o mundo.','Bumbo grave, palma, cowbell.','Marvin Gaye, Afrika Bambaataa','drum',kb('K','','kW kY s pRRRRYYYYW',0,44)],
+['SH-101','Roland SH-101',1982,'Japão','1','Analógico','Um oscilador só. Nunca pediu desculpa.','Baixos secos, sequências, acid.','A Guy Called Gerald, 808 State, Aphex Twin','bass',A.sh],
+['MS-20','Korg MS-20',1978,'Japão','1','Semimodular','Dois filtros. Os dois gritam.','Filtro agressivo, ruído, baixos rasgados.','Mr. Oizo, Goldfrapp, Aphex Twin','acid',A.ms],
+['Pro-One','Sequential Circuits Pro-One',1981,'EUA','1','Analógico','Um terço do tamanho. O dobro da raiva.','Baixos estalados, sequências.','Vince Clarke (Yazoo)','bass',kb('K','M','kW kW bR',2,40)],
+['LinnDrum','Linn LinnDrum',1982,'EUA','15','Digital','Não erra o tempo. Um pouco assustador.','Amostras de bateria acústica.','a-ha, Harold Faltermeyer','drum',o=>{const q=(c,x,y,w,h)=>{o.f(c,x,y,w,1);o.f(c,x,y+h-1,w,1);o.f(c,x,y,1,h);o.f(c,x+w-1,y,1,h)};o.box('K',1,5,46,27,'D');o.f('H',1,5,2,27);o.f('H',45,5,2,27);o.f('O',4,9,5,1);o.f('O',8,8,2,3);o.f('O',11,8,1,3);o.f('O',13,9,6,2);o.f('O',20,10,24,1);
+ q('O',4,13,4,11);o.f('D',5,15,2,2);o.f('D',5,19,2,2);q('O',9,13,12,11);o.f('R',10,17,2,2);o.f('R',10,20,2,2);o.rep('G',13,15,4,1,2,1,1,2);o.rep('G',13,20,4,1,2,1,1,2);
+ q('O',22,13,4,11);o.f('G',23,15,2,2);o.f('R',24,20,1,1);q('O',4,25,17,6);o.rep('G',6,26,7,1,2,1,1,1);o.rep('G',6,28,7,1,2,1,1,2);q('O',22,25,4,6);o.f('G',23,28,2,2);
+ q('O',27,13,13,5);o.rep('G',28,15,6,1,2,1,1,2);q('O',41,13,4,5);o.f('G',42,15,2,2);q('O',27,19,18,12);for(let i=0;i<8;i++){o.f('D',28+i*2,20,1,10);o.f('W',28+i*2,21+(i*3)%4,1,1);o.f('W',28+i*2,26+(i*5)%4,1,1)}}],
+['DMX','Oberheim DMX',1981,'EUA',U,'Digital','Três letras. Um rapper levou no nome.','Caixa gorda, bumbo de rua.','Run-DMC, New Order','drum',kb('K','','fB dR pGGGB',0,42)],
+['Micromoog','Moog Micromoog',1975,'EUA','1','Analógico','Micro só no nome.','Graves redondos, assobios, fita de pitch.','Kraftwerk','lead',kb('K','M','kG kGGR',2,38)],
+['Odyssey','ARP Odyssey',1972,'EUA','2','Analógico','Fino, nervoso e afiado. Não empreste.','Solos cortantes, funk ácido, sync rasgado.','Herbie Hancock, Billy Currie (Ultravox)','lead',A.od],
+['Sonic Six','Moog Sonic Six',1972,'EUA','2','Analógico','Mora numa maleta. Pronto para fugir.','Sirenes, duofonia, efeitos.',U,'fx',o=>{o.box('K',3,1,42,17,'D');o.f('D',3,1,42,1);
+ [[5,3,7,4],[13,3,7,4],[5,8,3,8],[9,8,5,8],[15,8,6,8],[22,6,4,10],[27,6,3,10],[31,3,6,13]].forEach(([x,y,w,t])=>{o.f('S',x,y,w,t);for(let b=y+1;b<y+t-1;b+=3)for(let a=x+1;a<x+w-1;a+=3)o.f('K',a,b,x==31?1:2,x==31?2:1)});
+ o.f('W',32,3,4,1);o.f('D',39,3,4,8);o.f('D',39,12,4,4);
+ o.box('D',3,20,42,13,'K');o.f('K',17,21,14,2);o.rep('W',5,21,4,1,2,1,1,1);o.rep('W',36,21,4,1,2,1,1,1);o.keys(6,25,37,7)}],
+['OSCar','OSC OSCar',1983,'Inglaterra','2','Híbrido','Todo de borracha. Sem piadas, por favor.','Graves potentes, síntese aditiva.','Stevie Wonder, Billy Currie (Ultravox)','bass',o=>{o.box('Z',2,6,44,25,'K');o.f('K',2,6,44,1);o.f('K',6,7,1,23);o.f('K',41,7,1,23);o.f('W',7,8,34,12);
+ [[8,8],[17,6],[24,8]].forEach(([x,w])=>{o.f('Z',x,9,w,9);o.rep('W',x+1,10,Math.floor(w/2),3,2,3,1,2)});o.f('R',9,16,3,1);o.f('Z',33,9,7,9);
+ o.f('W',34,10,1,3);o.f('W',36,10,1,3);o.f('W',38,10,1,3);o.f('W',34,14,5,1);o.f('G',34,16,4,1);o.rep('K',8,19,16,1,2,1,1,1);o.f('W',7,21,6,9);o.f('K',8,22,1,5);o.f('K',10,22,1,5);o.f('Z',8,28,4,1);o.keys(14,21,27,9)}],
+['Two Voice','Oberheim Two Voice',1975,'EUA','2','Analógico','Dois sintetizadores fingindo ser um.','Uníssonos largos, duas vozes independentes.',U,'lead',o=>{o.box('W',3,1,42,32,'G');o.f('M',2,1,2,32);o.f('M',44,1,2,32);o.rep('D',7,2,18,1,2,1,1,1);o.f('G',15,4,1,13);o.f('G',29,4,1,13);
+ o.rep('K',5,5,3,4,3,3,2,2);
+ for(const x of[17,31]){o.rep('K',x,5,3,1,4,1,3,3);o.rep('G',x+1,5,3,1,4,1,1,1);o.rep('K',x,10,3,1,4,1,2,2);o.rep('K',x,14,4,1,3,1,2,2);o.f('R',x+3,12,1,1)}
+ o.f('K',4,18,40,15);o.rep('G',6,21,2,1,3,1,2,2);o.f('D',6,26,5,5);o.f('W',36,18,7,1);o.keys(13,20,30,12)}],
+['SY-2','Yamaha SY-2',1975,'Japão','1','Analógico','Vem com botão de flauta. Desconfie.','Presets de fábrica, timbres clássicos.','BBC Radiophonic Workshop','lead',kb('K','','bWYRB fWWY',1,40)],
+['Minimoog D','Moog Minimoog Model D',1970,'EUA','1','Analógico','Demora para esquentar. Depois quem esquenta é você.','Graves gordos, solos que cantam, sirenes.','Kraftwerk, Bernie Worrell, Gary Numan','lead',A.mini],
+['Source','Moog Source',1981,'EUA','1','Analógico','Um botão giratório só. Autoestima intacta.','Baixos secos e precisos.','New Order, Devo','bass',kb('D','M','bBBYYRR bBBYYRR dR',1,40)],
+['Promars','Roland Promars MRS-2',1979,'Japão','1','Analógico','Dois osciladores e memória de rancor.','Solos grossos, baixos duplos.','Gary Numan, OMD, Depeche Mode','lead',kb('K','M','fW bRYWG',2,42)],
+['Mono/Poly','Korg Mono/Poly',1981,'Japão','4','Analógico','Quatro osciladores e uma crise de identidade.','Arpejos, uníssono de quatro osciladores.',U,'arp',kb('K','M','kW kWWB bRY',2,42)],
+['700S','Korg miniKORG 700S',1974,'Japão','1','Analógico','Os controles ficam embaixo do teclado. Porque sim.','Solos, assobios, vento.','The Normal','lead',o=>{o.box('M',4,9,40,19,'N');o.keys(8,11,33,9);o.f('K',6,22,36,5);o.rep('W',7,23,6,1,3,1,2,3);o.rep('R',26,23,5,1,3,1,2,3);o.feet(7,29,34)}],
+['Super 6','UDO Super 6',2020,'Inglaterra','12','Híbrido','Nasceu em 2020. Anda com gente mais velha.','Estéreo de verdade, pads que respiram.',U,'pad',kb('K','D','kW fW bWWWWR',2,46)],
+['Osmose','Expressive E Osmose',2022,'França','24','Digital','A tecla balança de lado. Você também vai.','Sopros e cordas com expressão por tecla.',U,'pad',kb('K','','dB sG',1,46)],
+['Quartet','ARP Quartet',1979,'Itália',U,'Analógico','Passaporte americano, sotaque italiano.','Cordas, metais, piano e órgão.',U,'str',kb('K','M','bRYBW fW',1,44)],
+['RS-202','Roland RS-202 Strings',1976,'Japão','Poli','Analógico','Uma orquestra sem sindicato.','Cordas sedosas, chorus em camadas.','Genesis','str',kb('K','M','bWWYYRR kG',1,44)],
+['Fizmo','Ensoniq Fizmo',1998,'EUA','48','Digital','Estranho, roxo e incompreendido.','Texturas que evoluem, pads digitais.',U,'pad',o=>{o.box('K',1,6,46,23,'K');o.f('D',1,6,46,1);
+ for(let a=0;a<42;a++)for(let b=0;b<11;b++){const t=a<21?a-9:31-a+3,z=(a*7+b*13+(a*b)%5)%9;o.f(t+b*(a<21?-.6:-.5)>z-1?'V':'A',3+a,8+b,1,1)}
+ o.f('K',14,9,5,3);o.f('R',15,10,3,1);o.rep('R',14,13,2,2,2,2,1,1);o.rep('W',20,9,8,1,2,1,1,1);o.rep('W',19,12,5,1,3,1,1,1);o.f('K',18,15,18,2);o.rep('W',19,15,5,1,4,1,1,2);o.f('Y',38,16,1,2);o.f('S',40,16,1,2);o.f('R',42,16,1,2);
+ o.f('D',3,21,1,5);o.f('D',5,21,1,5);o.keys(8,20,37,8);o.feet(4,30,40)}],
+['Liberation','Moog Liberation',1980,'EUA','1','Analógico','Pendure no pescoço. Assuma as consequências.','Solos expressivos, para tocar em pé.','Devo','lead',o=>{o.box('K',2,15,14,4);o.rep('R',3,16,4,1,3,1,2,2);o.box('W',16,9,29,18,'G');o.knobs('K',18,11,6,1,4);o.f('R',18,15,24,1);o.keys(19,18,24,7);o.f('D',14,5,2,5);o.f('D',14,4,24,1);o.f('D',38,4,2,5)}],
+['DX7','Yamaha DX7',1983,'Japão','16','Digital','Quase ninguém aprendeu a programar. Finja.','Sinos, piano elétrico, baixo percussivo.','Brian Eno, a-ha','fm',kb('N','','sY dB bPPBBYY',1,46)],
+['VP-330','Roland VP-330',1979,'Japão','Poli','Analógico','Cante mal. Ele resolve.','Vocoder, coro humano, cordas geladas.','Vangelis, Laurie Anderson','str',kb('K','M','fWWR bYWB',1,44)],
+['OB-8','Oberheim OB-8',1983,'EUA','8','Analógico','Um acorde e a sala vira estádio.','Metais imensos, naipes largos.','Depeche Mode','pad',kb('K','M','sB kW sB kW bR',2,44)],
+['Jupiter-6','Roland Jupiter-6',1983,'Japão','6','Analógico','Irmão do meio. Compensa gritando.','Agudos de vidro, sync, brilho cortante.','Orbital','arp',kb('D','','fW bRRYYBBGG',2,46)],
+['Juno-106','Roland Juno-106',1984,'Japão','6','Analógico','Fácil de amar. Difícil de devolver.','Pads quentes, baixo limpo, chorus.','Tame Impala, Daft Punk','arp',kb('K','','sB fW bWWWYYR',2,46)],
+['Juno-60','Roland Juno-60',1982,'Japão','6','Analógico','Ligue o chorus. Perca a tarde.','Pads macios, baixos redondos, chorus.','a-ha, Enya','arp',A.ju],
+['Moog One','Moog One',2018,'EUA','8 ou 16','Analógico','São 73 knobs. Mexa em todos.','Camadas densas, graves profundos.',U,'pad',kb('K','M','kW kW dB kW',2,46)],
+['CS-60','Yamaha CS-60',1977,'Japão','8','Analógico','É você que vai até ele. Ele não desce escada.','Metais expressivos, ribbon, pads largos.',U,'pad',A.cs],
+['CP70','Yamaha CP70',1976,'Japão','73 teclas','Elétrico','Piano de cauda que aceitou viajar.','Cordas de verdade, brilho metálico, balada.','Peter Gabriel, Keane','ep',o=>{o.box('K',2,6,44,13,'D');o.f('D',2,6,44,1);o.f('W',5,9,8,2);o.knobs('G',30,9,4,1);o.keys(5,14,39,8);o.f('K',2,23,44,2);o.f('K',6,25,2,8);o.f('K',40,25,2,8);o.f('Y',23,25,1,6);o.f('Y',21,31,5,1)}],
+['Jupiter-8','Roland Jupiter-8',1981,'Japão','8','Analógico','O arco-íris mais caro que você vai apertar.','Arpejos de vidro, cordas brilhantes.','Duran Duran, Howard Jones, Tangerine Dream','arp',A.jp],
+['Music Easel','Buchla Music Easel',1973,'EUA','1','Analógico','Não tem teclado comum. Nem som comum.','Percussão orgânica, texturas.','Charles Cohen','fx',o=>{o.box('G',3,4,42,17,'D');o.fad(6,6,12,8,'R');o.rep('B',6,16,8,1,3,1,2,2);o.f('Y',30,16,1,3);o.f('Y',30,18,9,1);o.f('R',39,12,1,7);o.box('L',3,24,42,8,'G');o.rep('K',5,25,13,1,3,1,2,5);o.rep('Y',5,25,13,1,3,1,2,1)}],
+['System 55','Moog System 55',1973,'EUA','Modular','Modular','Não liga em um botão. Liga em uma tarde.','Baixos, solos e texturas modulares.',U,'lead',o=>{o.box('M',3,1,42,33,'N');for(const y of[3,14,24]){o.f('K',5,y,38,9);o.knobs('G',6,y+1,9,1,4);o.rep('G',6,y+5,12,2,3,2,1,1);for(let i=1;i<6;i++)o.f('D',5+i*6+i,y,1,9)}o.f('R',9,9,1,8);o.f('R',9,16,12,1);o.f('Y',24,8,1,20);o.f('Y',24,27,10,1);o.f('B',36,17,1,11);o.f('P',16,20,1,9);o.f('P',10,28,6,1)}],
+['Wurlitzer 200A','Wurlitzer 200A',1974,'EUA','64 teclas','Elétrico','Bata com força. Ele prefere.','Doce no toque leve, saturado no forte.','Supertramp','ep',o=>{o.box('K',3,9,42,11);o.f('D',3,9,42,2);o.rep('D',8,12,6,2,2,2,1,1);o.rep('D',28,12,6,2,2,2,1,1);o.knobs('G',21,12,2,1);o.keys(5,16,38,7);o.f('K',3,24,42,1);o.f('G',7,25,1,9);o.f('G',40,25,1,9)}],
+['ARP 2600','ARP 2600',1971,'EUA','1','Semimodular','Já fez voz de robô no cinema. Terapia por cabo.','Efeitos, percussão sintética, ruído.','Stevie Wonder, Edgar Winter, Ben Burtt (R2-D2)','fx',A.arp],
+['Vermona','Vermona Synthesizer',1980,'Alemanha Or.','1','Analógico','Cresceu atrás do muro. Aprendeu a gritar baixo.','Graves ásperos, solos frios.',U,'lead',o=>{o.box('K',2,6,44,24,'D');o.f('D',12,7,24,1);o.f('M',2,5,2,26);o.f('M',44,5,2,26);o.f('N',2,30,2,1);o.f('N',44,30,2,1);
+ o.f('G',5,9,38,1);o.f('G',5,18,38,1);['W','E','Y','O'].forEach((c,i)=>o.f(c,6+i*3,11,2,2));['R','R','O','O'].forEach((c,i)=>o.f(c,6+i*3,15,2,2));
+ for(const y of[11,15]){o.rep('O',19,y,4,1,2,1,1,2);o.rep('G',28,y,3,1,2,1,1,2)}o.rep('E',35,11,4,1,2,1,1,2);o.rep('O',35,15,4,1,2,1,1,2);o.f('D',27,10,1,8);o.f('D',34,10,1,8);
+ o.f('D',6,22,2,5);o.f('D',9,22,2,5);o.f('R',9,22,2,1);o.f('Y',12,22,1,1);o.f('R',12,25,1,1);o.keys(15,20,28,9);o.feet(6,31,36)}],
+['DX','Oberheim DX',1983,'EUA',U,'Digital','Menor que a DMX. Mesma falta de educação.','Hip-hop de primeira hora, electro.',U,'drum',kb('K','B','dR pBG pBG',0,36)],
+['Mellotron M400','Mellotron M400',1970,'Inglaterra','35 teclas','Fita','Cada tecla puxa uma fita. Cada fita, um fantasma.','Flautas, coros e cordas em fita.','Genesis, King Crimson','str',o=>{o.box('W',8,3,32,30,'G');o.f('G',8,3,32,1);o.box('G',9,9,30,3);o.knobs('K',11,9,3,1);o.keys(10,13,28,7);o.f('L',10,23,28,9);o.f('G',10,23,28,1);o.f('R',23,26,3,3)}],
+['Mellotron D','Mellotron Digital',2010,'Suécia',U,'Digital','Os mesmos fantasmas, sem trocar fita.','Biblioteca de sons de Mellotron.',U,'str',kb('W','','dB kK',1,38)],
+['String Ens.','ARP String Ensemble',1974,'Holanda','Poli','Analógico','Faz qualquer acorde parecer despedida.','Cordas de cetim, chorus infinito.','Pink Floyd, Air','str',kb('M','N','bWWWRRY kK',1,44)],
+['Clavinet D6','Hohner Clavinet D6',1971,'Alemanha','60 teclas','Elétrico','Cordas, martelinhos e más intenções.','Funk percussivo, wah, estalo.','Led Zeppelin, Herbie Hancock','ep',o=>{o.box('M',2,11,44,15,'N');o.f('K',4,13,40,3);o.rep('W',5,14,5,1,3,1,2,1);o.keys(4,17,40,8);o.f('G',7,27,1,7);o.f('G',40,27,1,7)}],
+['Recodrum','Reco-Synth Recodrum',2021,'Brasil','7','Ritmo','Feita à mão no Brasil. Bate com sotaque.','Percussão analógica.',U,'drum',o=>{o.box('H',5,1,38,22,'N');o.f('T',7,3,34,19);o.rep('W',17,4,3,1,2,1,1,1);o.f('W',24,4,8,1);o.rep('W',34,4,3,1,2,1,1,1);
+ o.f('W',9,6,3,3);o.f('T',10,7,1,1);o.f('K',8,12,5,5);o.f('Y',9,13,3,3);o.f('G',10,19,1,2);
+ for(let i=0;i<7;i++){o.f('W',15+i*4-(i>4?1:0)*0,6,2,1);for(let r=0;r<4;r++)if(!(i==0&&r==1)&&!((i==4||i==5)&&r==2)){o.f('K',14+i*4,8+r*3,2,2);o.f('W',14+i*4,8+r*3,1,1)}}
+ o.box('H',3,24,42,9,'N');o.f('T',5,24,38,6);o.f('K',6,24,2,1);o.rep('R',12,25,5,1,3,1,2,1);o.f('G',31,25,10,1);o.rep('R',6,28,12,1,3,1,2,1)}],
+['Mutuca Pro','Reco-Synth Mutuca Pro',2023,'Brasil','1','Analógico','Três osciladores. A picada piora.','Graves largos, modulação cruzada.',U,'bass',o=>{o.box('H',4,0,40,26,'N');o.f('S',6,2,36,23);for(const x of[7,13,19]){o.rep('R',x,3,1,4,1,3,2,2);o.rep('K',x+3,3,1,4,1,3,1,1)}o.rep('R',25,3,1,4,1,3,2,2);
+ o.f('W',24,2,1,13);o.f('W',28,2,1,13);o.f('W',37,2,1,13);o.f('W',6,15,36,1);o.rep('R',30,3,2,4,3,3,2,2);o.rep('K',39,3,1,2,1,3,2,2);o.f('K',38,10,4,4);o.f('Y',39,11,2,2);
+ o.rep('R',7,17,7,1,2,1,1,1);o.rep('R',8,19,6,1,2,1,1,1);o.rep('R',7,21,7,1,2,1,1,1);o.f('W',10,23,2,2);o.f('K',22,17,4,3);o.rep('R',28,17,1,3,1,3,2,2);o.rep('R',32,17,1,3,1,3,2,2);o.f('W',36,17,3,3);o.f('S',37,18,1,1);o.f('W',36,21,5,1);o.f('R',36,23,2,2);o.f('K',40,23,2,2);
+ o.box('H',2,26,44,8,'N');o.f('S',4,26,40,6);o.rep('R',7,28,2,1,3,1,1,2);o.rep('R',16,27,2,1,4,1,3,2);o.rep('R',26,27,3,1,4,1,3,2);o.rep('R',14,30,7,1,4,1,3,2)}],
+['Mutuca','Reco-Synth Mutuca',2021,'Brasil','1','Analógico','Pequena. Incomoda como o nome promete.','Drones, baixos, melodias.',U,'bass',o=>{o.box('H',5,2,38,20,'N');o.f('S',7,4,34,17);o.f('W',22,4,1,17);o.f('W',7,12,15,1);o.f('W',31,4,1,17);
+ o.rep('R',9,6,3,1,4,1,2,2);o.rep('K',9,10,3,1,4,1,2,1);o.f('R',10,15,3,3);o.f('K',16,16,1,2);o.f('K',19,16,1,2);o.rep('R',25,5,1,3,1,4,2,2);o.f('R',25,18,2,2);o.rep('K',28,9,1,3,1,3,1,1);
+ o.rep('R',33,5,3,1,3,1,2,2);o.f('K',33,9,6,6);o.f('W',34,10,4,3);o.f('R',36,10,1,2);o.f('R',35,17,3,3);o.box('H',2,23,44,10,'N');o.f('S',4,23,40,7);o.f('N',30,23,9,1);
+ [0,1,3,4,5,7,8,10].forEach(k=>o.f('R',8+k*3,25,2,2));o.rep('R',6,28,12,1,3,1,2,2)}],
+['Contempo','Fender Contempo Organ',U,'EUA','Poli','Transistor','Festa na garagem, 1967, sem vizinhos.','Órgão transistorizado, surfe, psicodelia.',U,'org',o=>{o.box('R',3,9,42,14,'K');o.f('K',5,10,38,4);o.rep('W',6,11,12,1,3,1,2,2);o.keys(5,16,38,7);o.f('G',8,25,1,9);o.f('G',39,25,1,9);o.f('G',8,29,32,1)}],
+['DS-4','ULT-Sound DS-4',1978,'Japão','4','Ritmo','Quatro canais de puro piu.','Toms sintéticos, efeitos, tecnopop japonês.','Yukihiro Takahashi (YMO)','drum',o=>{o.box('K',1,1,46,33,'K');
+ [[3,3],[22,3],[3,18],[22,18]].forEach(([x,y],n)=>{o.f('S',x,y,4,14);for(let k=0;k<3;k++){o.f('K',x+1,y+1+k*5,2,2);o.f('W',x+1,y+1+k*5,1,1)}
+  ['S','S','Y','Y'].forEach((c,k)=>{const a=x+5+k*3;o.f(c,a,y,3,14);if(k)o.f('K',a,y,1,14);o.f('K',a+1,y+1,2,2);o.f('W',a+1,y+1,1,1);o.f('D',a+1,y+5,1,8);o.f('K',a,y+6+(k*3+n*2)%6,3,2)})});
+ o.f('S',41,3,5,29);o.f('K',42,5,3,1);o.f('D',43,9,1,10);o.f('K',42,12,3,3);o.f('K',42,24,4,4);o.f('Y',43,25,2,2)}],
+['Synthi AKS','EMS Synthi AKS',1972,'Inglaterra','1','Analógico','Cabe numa maleta. O que sai dela, não.','Drones, efeitos, sequências.','Pink Floyd, Brian Eno, Jean-Michel Jarre','fx',A.aks],
+['Wasp + Spider','EDP Wasp + Spider',1978,'Inglaterra','1','Híbrido','Um inseto e um aracnídeo. Adivinhe se morde.','Baixos sujos, zumbidos, sequências.','Nick Rhodes (Duran Duran)','acid',o=>{o.box('K',3,3,42,19);o.knobs('Y',5,5,9,2,4,4);o.f('Y',5,13,38,7);for(let i=0;i<12;i++)if(i%7!=2&&i%7!=6)o.f('K',7+i*3,13,2,4);o.box('K',10,25,28,8);o.knobs('Y',12,27,3,1);o.rep('Y',25,26,4,2,3,3,2,2)}],
+['System 100M','Roland System 100M',1979,'Japão','Modular','Modular','Cabos entram. Horas somem.','Percussão elástica, sequências vivas.','Vince Clarke','fx',kb('D','K','fWWR jRYBP fW jYBRG',0,42)],
+['Syntrx II','Erica Synths Syntrx II',2022,'Letônia','1','Analógico','Batalha naval. Todo tiro acerta.','Ruído, drones, efeitos experimentais.',U,'fx',o=>{o.box('K',4,3,40,30);o.f('D',4,3,40,1);o.knobs('R',7,6,8,2,4,4);o.knobs('W',7,16,3,4,4,4);o.f('D',21,15,21,16);o.rep('K',22,16,10,8,2,2,1,1);o.f('R',26,18,1,1);o.f('Y',32,22,1,1);o.f('R',36,26,1,1);o.f('B',24,28,1,1);o.f('Y',38,16,1,1)}],
+['VC-10','Korg VC-10 Vocoder',1978,'Japão','Poli','Analógico','Robô com microfone de pescoço de ganso.','Vozes robóticas, coros.',U,'str',o=>{kb('K','M','kW kWWY',1,40)(o);o.f('G',38,3,1,6);o.f('G',34,3,4,1);o.f('D',31,2,3,3)}],
+['Polysynthi','EMS Polysynthi',1978,'Inglaterra','Poli','Analógico','Colorido como brinquedo. Não é.','Polifonia incomum, delay embutido.',U,'pad',o=>{o.box('K',1,1,46,33,'K');
+ [['R',3,8,'KY'],['R',12,8,'YK'],['S',21,7,'KR'],['Y',29,8,'RK'],['Y',38,7,'KR']].forEach(([c,x,w,k])=>{o.f(c,x,3,w,13);o.f('K',x,5,w,1);for(let r=0;r<3;r++)for(let i=0;i<2;i++)o.f(k[(r+i)%2],x+1+i*(w-4),7+r*3,2,2)});
+ o.f('R',3,18,42,1);o.f('W',3,21,42,1);o.rep('R',5,17,5,1,9,1,2,3);o.rep('Y',14,17,2,1,3,1,2,3);o.rep('R',5,20,2,1,18,1,2,3);o.rep('Y',14,20,2,1,3,1,2,3);o.f('W',34,17,2,3);
+ o.f('W',2,25,6,8);o.f('R',3,27,4,4);o.keys(9,25,37,8)}],
+['Restyler','Sherman Rodec Restyler',U,'Bélgica','Filtro','Filtro','Entra música. Sai outra coisa.','Filtro, cortes rítmicos, distorção.',U,'eco',kb('G','','kKKR kKKR bRK',0,44)],
+['Synclavier Regen','Synclavier Regen',2023,'EUA','até 98','Digital','O original custava uma casa. Este cabe na mochila.','FM, síntese aditiva e subtrativa, amostras.',U,'fm',o=>{const q=(c,x,y,w,h)=>{o.f(c,x,y,w,1);o.f(c,x,y+h-1,w,1);o.f(c,x,y,1,h);o.f(c,x+w-1,y,1,h)};
+ o.box('K',4,2,40,30,'R');o.f('D',4,2,40,1);o.f('R',4,29,40,3);o.f('W',6,4,3,1);o.f('O',6,6,3,2);q('O',12,4,7,4);o.f('D',14,5,1,2);o.f('D',16,5,1,2);q('O',5,9,14,5);o.f('R',7,11,2,1);o.rep('D',10,11,4,1,2,1,1,1);
+ q('S',21,4,14,4);o.rep('G',23,5,5,1,2,1,1,2);q('S',21,9,14,4);o.rep('G',23,10,5,1,2,1,1,2);q('O',21,14,14,4);o.rep('G',23,15,5,1,2,1,1,2);
+ o.f('G',5,16,1,11);q('W',8,15,11,13);o.f('D',10,17,7,5);o.f('Y',10,18,5,1);o.f('S',10,20,6,1);o.rep('G',10,23,3,1,3,1,1,1);o.rep('S',10,25,3,1,3,1,1,1);
+ q('W',21,19,8,9);o.rep('G',23,21,2,3,2,2,1,1);q('W',31,19,4,9);o.rep('G',32,21,1,3,1,2,2,1);
+ o.f('B',38,4,4,1);o.f('R',38,6,4,1);o.rep('G',38,8,1,10,1,2,4,1)}],
+['Moisturizer','Knas Ekdahl Moisturizer',U,'Suécia','3 molas','Reverb','As molas ficam para fora. É para bater mesmo.','Reverb de mola, ruído metálico, filtro.',U,'eco',o=>{o.box('K',5,17,38,14);o.f('D',5,17,38,1);o.knobs('W',8,20,8,1,4);o.knobs('R',8,25,8,1,4);o.f('G',7,6,2,11);o.f('G',39,6,2,11);for(const y of[7,10,13])for(let i=0;i<15;i++)o.f(i%2?'D':'G',9+i*2,y+(i%2),2,1)}],
+['Space Echo','Roland RE-201 Space Echo',1974,'Japão','Fita','Eco de fita','Repete o que você disse. Só que melhor.','Dub, espaço, fita gasta.','Lee “Scratch” Perry, Radiohead','eco',kb('K','G','r kG sB kG',0,42)],
+['ST-50','Suiko ST-50','Anos 80','Japão','1','Eletrônico','Nasceu para acompanhar poesia. Continua.','Koto, flauta de bambu, cordas.',U,'ep',o=>{o.box('W',1,3,46,29,'G');for(let y=5;y<14;y+=2){o.f('G',3,y,10,1);o.f('G',35,y,10,1)}
+ o.f('K',15,5,2,2);o.f('K',18,5,2,2);o.f('K',21,6,7,1);o.f('K',15,9,18,4);o.rep('G',16,10,6,1,2,1,1,2);o.rep('G',28,10,2,1,2,1,1,2);
+ o.f('K',26,14,7,4);o.rep('R',27,15,3,1,2,1,1,2);[[3,15,8,7],[14,15,10,1],[14,17,10,5],[36,15,8,2],[36,17,8,6]].forEach(([x,y,w,p])=>{o.f('K',x,y,w,1);o.f('D',x+p,y-(y==17?0:1),1,2)});
+ o.f('K',9,19,37,12);o.rep('M',11,20,11,1,3,1,2,1);o.f('R',11,20,1,1);o.f('R',29,20,1,1);o.rep('W',12,23,11,1,3,1,2,2);o.rep('W',11,27,11,1,3,1,2,2);[2,3,5,7,8].forEach(k=>o.f('M',11+k*3,27,2,2));
+ for(const x of[3,6]){o.f('M',x,19,2,6);o.f('N',x,21,2,1)}o.f('K',2,26,6,5);o.rep('M',3,27,2,1,3,1,1,3)}],
+['Copicat','Watkins Copicat',1958,'Inglaterra','Fita','Eco de fita','Gato copiador. Arranha.','Eco curto, tremido, rockabilly.',U,'eco',kb('P','K','rR bKW kK',0,36)],
+['Echoplex','Maestro Echoplex',1959,'EUA','Fita','Eco de fita','Puxe a alavanca. Saia da órbita.','Repetição quente, saturação, auto-oscilação.','Jimmy Page, Brian May','eco',o=>{o.box('D',4,9,40,20,'K');o.f('G',6,11,36,9);o.f('K',8,12,8,7);o.f('M',10,14,4,3);o.f('N',16,18,24,1);o.f('K',28,12,2,7);o.f('R',27,10,4,3);o.knobs('W',8,23,4,1,5);o.f('Y',34,23,7,2);o.f('K',18,5,12,1);o.f('K',18,5,1,3);o.f('K',29,5,1,3)}],
+['Micropreset','Korg Micro-Preset M-500',1977,'Japão','1','Analógico','Poucos botões. Um deles fez Enola Gay.','Presets simples, melodias de synthpop.','OMD','lead',kb('M','N','bRYBGW kW',1,38)],
+['Todos','Todos eles',0,0,0,0,'A roleta não soube escolher. Isso se chama diária.','69 máquinas no mesmo estúdio.',U,'pad',o=>{o.f('K',2,3,44,2);o.f('R',1,5,46,4);o.f('R',10,9,5,25);o.f('R',33,9,5,25);o.f('R',5,14,38,3);o.f('K',21,8,6,7);o.f('Y',22,9,4,5);o.f('K',9,32,7,2);o.f('K',32,32,7,2)},[['Máquinas',69],['Período','1958–2023']]]
+].map(([n,nome,ano,pais,voz,tipo,l,s,q,v,d,dados])=>({n,nome,l,s,q,v:V[v],d,tudo:!!dados,dados:dados||[['Ano',ano||'?'],['Origem',pais],['Vozes',voz||'?'],['Tipo',tipo]]}));
+{const c=document.createElement('canvas');c.width=c.height=260;const x=c.getContext('2d');for(let i=0;i<150;i++){x.fillStyle=`rgba(234,224,212,${Math.random()*.3})`;x.fillRect(Math.random()*260,Math.random()*260,Math.random()*1.3+.3,Math.random()*1.3+.3)}const u=`url(${c.toDataURL()})`;$('po').style.backgroundImage=u;$('carta').style.backgroundImage=u}
+// sol gasto, como na camiseta: disco vermelho com riscos
+{let q='<circle r="98" fill="#9b0f1f"/>',z=7;const n=()=>(z=z*16807%2147483647)/2147483647;for(let i=0;i<46;i++){const a=n()*6.28,d=98*Math.sqrt(n()),x=Math.cos(a)*d,y=Math.sin(a)*d,t=n()*6.28,l=3+n()*34;q+=`<path d="M${x} ${y}l${Math.cos(t)*l} ${Math.sin(t)*l}" stroke="#121011" stroke-width="${.4+n()*1.5}"/>`}$('sol').innerHTML=q}
+const desenha=(cv,s,pb)=>{C=pb?PB:COR;const x=cv.getContext('2d');x.clearRect(0,0,50,38);x.save();x.translate(1,1);s.d(mk(x));x.restore();const im=x.getImageData(0,0,50,38),p=im.data,on=(a,b)=>a>=0&&b>=0&&a<50&&b<38&&p[(b*50+a)*4+3]>0,l=[];for(let b=0;b<38;b++)for(let a=0;a<50;a++)if(!on(a,b)&&(on(a-1,b)||on(a+1,b)||on(a,b-1)||on(a,b+1)))l.push([a,b]);x.fillStyle='#75605c';l.forEach(([a,b])=>x.fillRect(a,b,1,1))};
+// botão central: rolo de fita impresso, com sol gasto atrás
+{let z=11;const n=()=>(z=z*16807%2147483647)/2147483647,P=(a,d)=>[Math.sin(a)*d,-Math.cos(a)*d].map(v=>v.toFixed(1)).join(' ');
+ const risco=(q,raio,cor,g,min=0)=>{let s='';for(let i=0;i<q;i++){const a=n()*6.28,d=min+(raio-min)*Math.sqrt(n()),t=n()*6.28,l=1+n()**3*22,x=Math.cos(a)*d,y=Math.sin(a)*d;s+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(t)*l).toFixed(1)} ${(Math.sin(t)*l).toFixed(1)}" stroke="${cor}" stroke-width="${(.3+n()*g).toFixed(2)}"/>`}return s};
+ $('disco').innerHTML='<g transform="translate(24 -22)"><circle r="86" fill="#9b0f1f"/>'+risco(80,85,'#121011',1.3)+'</g>';
+ // flange, com três janelas por onde se vê a fita enrolada
+ const T=2.0944;let j='',f='',g='';for(let k=0;k<3;k++){const a=k*T,w=.43,v=.33;
+  j+=`M${P(a-v,36)}L${P(a-w,68)}Q${P(a-w,74)} ${P(a-w+.09,74)}A74 74 0 0 1 ${P(a+w-.09,74)}Q${P(a+w,74)} ${P(a+w,68)}L${P(a+v,36)}Q${P(a+v,31)} ${P(a+v-.12,31)}A31 31 0 0 0 ${P(a-v+.12,31)}Q${P(a-v,31)} ${P(a-v,36)}Z`;
+  g+=`<circle transform="translate(${P(a+T/2,27)})" r="1.700" fill="#121011"/>`}
+ for(let d=34;d<74;d+=2.6)f+=`<circle r="${d.toFixed(1)}" fill="none" stroke="${d>62?'#0b0909':'#5a4038'}" stroke-width="${(.4+n()*.9).toFixed(2)}"/>`;
+ $('saia').innerHTML='<circle r="80" fill="#1d1412"/>'+f+`<path fill-rule="evenodd" d="M0-86A86 86 0 1 1 0 86A86 86 0 1 1 0-86Z${j}" fill="#eae0d4"/><path d="${j}" fill="none" stroke="#121011" stroke-width="1"/><circle r="82" fill="none" stroke="#121011" stroke-width=".8"/>`+g
+  +'<g transform="rotate(60) translate(0 -56)"><path d="M-15-17H15V17H-15Z" fill="#9b0f1f"/><g transform="translate(-9.500 -13) scale(.031)"><path transform="translate(-124 -92)" fill="#eae0d4" d="M128 98Q430 152 735 98L711 166H154ZM190 188H668V218H190ZM190 270H668V308H190ZM243 188H298L262 592H193ZM558 188H611L662 592H597ZM400 328H425L410 592H298ZM434 328H456L552 592H445Z"/></g><text y="11" text-anchor="middle" font-size="7.500" font-weight="900" font-family="Montserrat,sans-serif" fill="#eae0d4">TORII</text></g>'
+  +'<g fill="#121011" font-family="IBM Plex Mono,monospace" font-size="6" font-weight="600" text-anchor="middle"><text transform="rotate(180) translate(0 -54)">38 cm/s</text><text transform="rotate(-60) translate(0 -58)">LADO A</text><path transform="rotate(-60)" d="M-10-53H10M-10-49H10M-10-45H4" stroke="#121011" stroke-width=".8"/></g>'
+  +risco(60,85,'#121011',.7,76)+risco(26,60,'#121011',.6,30);
+ // reflexo parado: a luz não gira com o rolo
+ let m='';for(const[a,w,o]of[[.75,.5,.16],[.95,.18,.2],[3.9,.5,.16],[4.1,.16,.2]])m+=`<path d="M0 0L${P(a-w/2,86)}A86 86 0 0 1 ${P(a+w/2,86)}Z" fill="#121011" opacity="${o}"/>`;
+ $('metal').innerHTML=m+'<circle r="23" fill="#121011"/><circle r="20" fill="none" stroke="#eae0d4" stroke-width="1"/><path d="M-3-19h6v7h-6zM-18 7l5 3 3-5-5-3zM18 7l-5 3-3-5 5-3z" fill="#eae0d4"/><circle r="7" fill="#eae0d4"/><circle r="2.500" fill="#121011"/>'}
+
+let visto=new Set;try{visto=new Set(JSON.parse(localStorage.getItem('torii-acervo')||'[]').filter(i=>i>=0&&i<S.length))}catch{}
+const N=S.length,deita=matchMedia('(min-aspect-ratio:1/1)'),PASSO=18,mod=n=>((n%N)+N)%N;
+// caminho da luz: espiral de fora para dentro, em volta do botão
+const caminho=()=>{const[R,Q,r0,r1,c0,c1]=deita.matches?[9,10,2,6,3,6]:[15,6,5,9,1,4],l=[];for(let r=0;r<R;r++)for(let c=0;c<Q;c++)if(r<r0||r>r1||c<c0||c>c1)l.push([r,c,Math.min(r,c,R-1-r,Q-1-c),Math.atan2((c-(Q-1)/2)/Q,-(r-(R-1)/2)/R)]);return l.sort((a,b)=>a[2]-b[2]||a[3]-b[3])};
+const cel=S.map((s,i)=>{const b=document.createElement('button');b.className='c';
+ b.innerHTML=`<canvas class="pb" width="50" height="38"></canvas><canvas class="cor" width="50" height="38"></canvas>`;b.setAttribute('aria-label',s.nome);desenha(b.firstChild,s,1);desenha(b.lastChild,s);
+ b.onclick=()=>{ligaSom();if(gira)return;if(visto.has(i)){ang=i*PASSO;poe();abre(i)}else{b.classList.remove('nao');void b.offsetWidth;b.classList.add('nao');nota(90,.18,S[1]);diz('Gire o rolo para sortear')}};
+ b.onpointerenter=e=>{if(e.pointerType=='mouse'&&!gira)passa(s.n)};$('roda').append(b);return b});
+const arruma=()=>caminho().forEach(([r,c],i)=>cel[i].style.gridArea=`${r+1}/${c+1}`);arruma();deita.addEventListener('change',arruma);
+const conta=()=>{$('conta').textContent=visto.size+'/70';cel.forEach((b,i)=>b.classList.toggle('visto',visto.has(i)))};conta();
+const passa=t=>{$('fala').className='nome';$('fala').textContent=t};
+const diz=t=>{$('fala').className='';$('fala').textContent=Array.isArray(t)?t[Math.random()*t.length|0]:t};
+
+// ---------- som (rascunho sintetizado; trocar por gravações do estúdio)
+let ac,saida,ana,som=true;
+const ligaSom=()=>{if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext);saida=ac.createGain();saida.gain.value=som?.5:0;const cp=ac.createDynamicsCompressor();ana=ac.createAnalyser();ana.fftSize=512;
+ const dl=ac.createDelay(1),fb=ac.createGain();dl.delayTime.value=.27;fb.gain.value=.28;saida.connect(cp);saida.connect(dl);dl.connect(fb);fb.connect(dl);fb.connect(cp);cp.connect(ana);ana.connect(ac.destination)}catch{ac=null}}
+ if(ac&&ac.state!='running')ac.resume().catch(()=>{})};
+$('som').onclick=()=>{som=!som;$('som').setAttribute('aria-pressed',som);ligaSom();if(ac)saida.gain.setTargetAtTime(som?.5:0,ac.currentTime,.02)};
+const voz=(fr,s,t=ac.currentTime)=>{const[w,n,,cut,q]=s.v,f=ac.createBiquadFilter(),g=ac.createGain(),os=[];f.type='lowpass';f.Q.value=q;f.frequency.value=cut;g.gain.value=0;f.connect(g);g.connect(saida);
+ for(let i=0;i<n;i++){const o=ac.createOscillator(),m=ac.createGain();o.type=w;o.frequency.value=fr*(i==2?.5:1);o.detune.value=(i-(n-1)/2)*14+Math.random()*8-4;m.gain.value=.5/n;o.connect(m);m.connect(f);o.start(t);os.push(o)}
+ return{f,g,os,stop:t=>os.forEach(o=>o.stop(t))}};
+const nota=(fr,d,s,em=0,vol=.5)=>{if(!ac)return;const t=ac.currentTime+em,v=voz(fr,s,t),c=s.v[3];v.f.frequency.setValueAtTime(Math.min(c*3,9000),t);v.f.frequency.exponentialRampToValueAtTime(Math.max(c*.4,120),t+d);
+ v.g.gain.setValueAtTime(0,t);v.g.gain.linearRampToValueAtTime(vol,t+(s.v[5]=='pad'?.25:.008));v.g.gain.setTargetAtTime(0,t+d*.7,d*.15);v.stop(t+d*2+.3)};
+const E=[0,1,5,7,10],gr=(b,i)=>b*2**((E[((i%5)+5)%5]+12*Math.floor(i/5))/12);
+const bate=(t,q)=>{const g=ac.createGain();g.connect(saida);if(q=='b'){const o=ac.createOscillator();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g);o.start(t);o.stop(t+.42)}
+ else{const d=q=='c'?.16:.05,n=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),c=n.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length)**2;const o=ac.createBufferSource(),f=ac.createBiquadFilter();o.buffer=n;f.type='highpass';f.frequency.value=q=='c'?1200:7000;g.gain.value=q=='c'?.5:.3;o.connect(f);f.connect(g);o.start(t)}};
+const frase=s=>{if(!ac)return;const b=s.v[2],t=s.v[5];
+ if(t=='drum'){const p=S.indexOf(s)%3;[['b','h','c','h','b','b','c','h'],['b','h','h','b','c','h','b','c'],['b','b','c','h','h','b','c','c']][p].forEach((q,k)=>bate(ac.currentTime+.02+k*.13,q));return}
+ if(t=='eco'){for(let k=0;k<7;k++)nota(b*(1-k*.012),.16,s,k*.21,.5*.7**k);return}
+ if(t=='pad')[0,2,3,6].forEach(i=>nota(gr(b,i),2,s,i*.03,.32));
+ else if(t=='arp')[0,2,3,5,7,8,10,7].forEach((i,k)=>nota(gr(b,i),.22,s,k*.12,.4));
+ else if(t=='acid')[0,0,5,0,1,0,8,5,0,3].forEach((i,k)=>nota(gr(b,i),.14,s,k*.115,.5));
+ else if(t=='fx')[0,11,3,14,1].forEach((i,k)=>nota(gr(b,i)*(1+Math.random()*.06),.3,s,k*.17,.35));
+ else[0,3,5,4,2].forEach((i,k)=>nota(gr(b*2,i),k==4?.9:.2,s,k*.19,.45))};
+
+// ---------- roleta
+let ang=0,gira=false,idx=-1,fase=0;
+const calmo=matchMedia('(prefers-reduced-motion:reduce)');
+const poe=()=>{$('saia').setAttribute('transform',`rotate(${ang})`);const i=mod(Math.round(ang/PASSO));if(i!=idx){cel[idx]?.classList.remove('on');idx=i;cel[i].classList.add('on');if(ac&&(gira||arr))nota(gr(220,i%13),.04,S[35],0,.2);if(gira||arr)passa(S[i].n);if(gira)$('pup').setAttribute('transform',`translate(${Math.cos(ang/57.3)*6} ${Math.sin(ang/57.3)*3})`)}};
+const anda=(fim,ms,fn)=>{const de=ang,t0=performance.now();if(calmo.matches)ms=1;const q=t=>{const p=Math.min(1,Math.max(0,(t-t0)/ms));ang=de+(fim-de)*(1-(1-p)**4);poe();p<1?requestAnimationFrame(q):fn()};requestAnimationFrame(q)};
+const roda=(vel=0)=>{if(gira)return;gira=true;$('knob').classList.add('gira');
+ const sg=vel<0?-1:1;let dist=vel?Math.min(2600,Math.max(400,Math.abs(vel)*900)):PASSO*(45+Math.random()*N);let fim=Math.round((ang+sg*dist)/PASSO);
+ for(let k=0;k<N&&visto.size<N&&visto.has(mod(fim));k++)fim+=sg;
+ const erro=Math.random()<.25&&!calmo.matches;
+ anda(fim*PASSO,1500+dist*.9,()=>{if(!erro)return chega();setTimeout(()=>{let a=fim+sg;nota(48,.3,S[9],0,.5);anda(a*PASSO,260,chega)},420)})};
+const chega=()=>{const i=idx;frase(S[i]);setTimeout(()=>{gira=false;$('knob').classList.remove('gira');$('pup').removeAttribute('transform');abre(i)},calmo.matches?0:520)};
+const K=$('knob');let arr=null;
+const an=e=>{const r=K.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*57.2958};
+K.onpointerdown=e=>{ligaSom();if(gira)return;K.setPointerCapture(e.pointerId);arr={a:an(e),t:performance.now(),v:0,s:0}};
+K.onpointermove=e=>{if(!arr)return;const a=an(e),t=performance.now();let d=a-arr.a;d=((d+540)%360)-180;ang+=d;arr.s+=Math.abs(d);const dt=Math.max(1,t-arr.t);arr.v=arr.v*.6+d/dt*.4;arr.a=a;arr.t=t;poe()};
+let solto=0;
+const larga=()=>{if(!arr)return;const{v,s,t}=arr;arr=null;solto=performance.now();if(s<8)roda();else if(performance.now()-t>120||Math.abs(v)<.12){diz('Gire com mais força');anda(Math.round(ang/PASSO)*PASSO,150,()=>{})}else roda(v)};
+K.onpointerup=larga;K.onpointercancel=()=>{arr=null};
+K.onclick=()=>{if(performance.now()-solto>400){ligaSom();roda()}};
+addEventListener('pointermove',e=>{if(gira)return;const r=K.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,h=Math.hypot(x,y)||1;$('pup').setAttribute('transform',`translate(${x/h*6} ${y/h*3})`)});
+poe();
+
+// ---------- cartela
+let atual;const D=$('carta');
+const AV=$('aviso').textContent;
+const abre=i=>{const s=atual=S[i];visto.add(i);try{localStorage.setItem('torii-acervo',JSON.stringify([...visto]))}catch{}conta();
+ desenha($('arte'),s);$('nome').textContent=s.nome;$('num').textContent=s.tudo?'Acervo completo':`Nº ${String(i+1).padStart(2,'0')} / 69`;{const t=document.createElement('canvas');t.width=50;t.height=38;desenha(t,s,1);const x=$('det').getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,20,14);x.drawImage(t,8,8,20,14,0,0,20,14)}$('lin').textContent=FRASES?s.l:'';$('lin').hidden=!FRASES;$('sons').textContent=s.s;$('quem').textContent=s.q||'';$('quem').parentNode.hidden=!s.q;$('aviso').textContent=AV;$('gravar').textContent=s.tudo?'Quero a diária':'Gravar com ele';
+ $('dados').innerHTML=s.dados.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ D.showModal();D.scrollTop=0;osc()};
+const fecha=()=>{solta();D.close()};
+D.addEventListener('close',()=>{solta();diz('Gire o rolo')});
+$('x').onclick=fecha;$('denovo').onclick=()=>{fecha();ligaSom();setTimeout(()=>roda(),250)};
+$('gravar').onclick=async()=>{const m=atual.tudo?'Oi, Torii! Girei a roleta e caíram todos. Quero uma diária. Quais datas vocês têm?':`Oi, Torii! Girei a roleta e caiu: ${atual.nome}. Quero uma diária para gravar com ele. Quais datas vocês têm?`;let ok=true;try{await navigator.clipboard.writeText(m)}catch{ok=false}
+ $('gravar').textContent=ok?'Pedido copiado':'Abrir o Instagram';$('aviso').textContent=(ok?'Cole no direct do @toriisynthstudio: ':'Mande no direct do @toriisynthstudio: ')+'“'+m+'”'};
+// painel: horizontal = nota, vertical = filtro
+const T=$('tela');let v=null;
+const mexe=e=>{const r=T.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;$('arte').style.transform=`translate(${Math.round((x-.5)*14)}px,${Math.round((y-.5)*14)}px)`;$('dedo').setAttribute('transform',`translate(${(x-.5)*80} ${(y-.5)*80})`);
+ if(!v)return;const t=ac.currentTime,fr=gr(atual.v[2],Math.floor(x*13));v.os.forEach((o,i)=>o.frequency.setTargetAtTime(fr*(i==2?.5:1),t,.025));v.f.frequency.setTargetAtTime(120*2**((1-Math.min(1,Math.max(0,y)))*6),t,.03)};
+T.onpointerdown=e=>{if(e.target.id=='x')return;ligaSom();solta();T.setPointerCapture(e.pointerId);if(ac){v=voz(gr(atual.v[2],0),atual);v.g.gain.setTargetAtTime(.5,ac.currentTime,.02)}mexe(e)};
+T.onpointermove=e=>{if(v)mexe(e)};
+const solta=()=>{$('arte').style.transform='';$('dedo').removeAttribute('transform');if(!v)return;v.g.gain.setTargetAtTime(0,ac.currentTime,.12);v.stop(ac.currentTime+1);v=null};
+T.onpointerup=T.onpointercancel=solta;
+const osc=()=>{const cv=$('onda'),x=cv.getContext('2d'),b=new Uint8Array(512);const q=()=>{if(!D.open)return;const w=cv.width=Math.ceil(cv.clientWidth/2),h=cv.height=Math.ceil(cv.clientHeight/2);x.fillStyle='#4d4342';for(let a=9;a<w;a+=10)x.fillRect(a,0,1,h);for(let a=9;a<h;a+=10)x.fillRect(0,a,w,1);x.fillStyle='#d5242f';if(ana)ana.getByteTimeDomainData(b);else b.fill(128);
+ let ant=null;for(let i=0;i<w;i++){const y=Math.round(h*.5+(b[Math.floor(i/w*400)]-128)/128*h*.9);const a=ant??y;x.fillRect(i,Math.min(a,y),1,Math.abs(a-y)+1);ant=y}requestAnimationFrame(q)};q()};
+}</script>
+</body></html>
